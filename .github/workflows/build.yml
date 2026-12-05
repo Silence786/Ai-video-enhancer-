@@ -1,5 +1,5 @@
 
-name: Build Android APK
+name: Build AI Video Enhancer APK
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    name: Build AI Video Enhancer APK
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -26,26 +26,24 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
 
       # 3. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
 
-      # 4. Check Project Files
+      # 4. Check Project
       - name: Check Project Structure
         run: |
-          echo "Checking project files..."
           pwd
           ls -la
-          test -f package.json || {
-            echo "ERROR: package.json not found in repository root"
+          if [ ! -f package.json ]; then
+            echo "ERROR: package.json missing"
             find . -name package.json -not -path "*/node_modules/*"
             exit 1
-          }
+          fi
 
       # 5. Install Dependencies
       - name: Install Dependencies
@@ -56,26 +54,21 @@ jobs:
             npm install
           fi
 
-      # 6. Build Web App
-      - name: Build Web App
-        run: npm run build
-
-      # 7. Check Build Output
-      - name: Check Build Output
-        run: |
-          if [ ! -d dist ] && [ ! -d build ] && [ ! -d www ]; then
-            echo "ERROR: Web build folder not found"
-            exit 1
-          fi
-          ls -la
-
-      # 8. Install Capacitor
+      # 6. Install Android Capacitor
       - name: Setup Capacitor
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android
 
+      # 7. Build Web App
+      - name: Build Web App
+        run: npm run build
+
+      # 8. Setup Android SDK
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       # 9. Add Android Platform
-      - name: Setup Android Platform
+      - name: Add Android Platform
         run: |
           if [ ! -d android ]; then
             npx cap add android
@@ -85,28 +78,20 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      # 11. Setup Android SDK
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      # 12. Build APK
+      # 11. Build APK
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      # 13. Verify APK
+      # 12. Check APK
       - name: Verify APK
         run: |
-          APK="android/app/build/outputs/apk/debug/app-debug.apk"
-          if [ ! -f "$APK" ]; then
-            echo "APK not found!"
-            exit 1
-          fi
-          ls -lh "$APK"
+          test -f android/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
 
-      # 14. Upload APK
+      # 13. Upload APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
