@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Ultra AI Enhancer</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_settings">Settings</string>
+    <string name="home_subtitle">Pro AI Video &amp; Photo Studio</string>
+    <string name="import_media">Import Media</string>
+    <string name="ai_enhance">AI Enhance</string>
+    <string name="photo_enhancer">Photo Enhancer</string>
+    <string name="video_enhancer">Video Enhancer</string>
+    <string name="recent_projects">Recent Projects</string>
+    <string name="processing_history">Processing History</string>
+    <string name="enhancement_presets">Enhancement Presets</string>
+    <string name="storage_info">Storage &amp; Cache</string>
+    <string name="ai_status">AI Engine Status</string>
+    <string name="export_media">Export Output</string>
+    <string name="before_label">BEFORE</string>
+    <string name="after_label">AFTER</string>
+    <string name="error_unsupported_format">Unsupported file format. Choose a valid photo (JPG, PNG, WEBP, HEIC), video (MP4, MOV, MKV, WEBM), or audio file (MP3, WAV, M4A, AAC).</string>
+    <string name="error_corrupted_file">Could not read media metadata. The file may be corrupted or inaccessible.</string>
+</resources>

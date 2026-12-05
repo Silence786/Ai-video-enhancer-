@@ -1,0 +1,6 @@
+{
+  "name": "Ultra AI Enhancer",
+  "description": "AI Video and Photo Enhancer with professional sharpening, RGB color sharpening, color grading, effects, video editing, audio tools, background processing queue, and export engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
